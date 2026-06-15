@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ps7-exoplanet"
+version = "0.1.0"
+description = "AI-driven detection of exoplanet transit signals from noisy TESS light curves (ISRO Bharatiya Antriksh Hackathon 2026, PS-7)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "PS-7 Team" }]
+license = { text = "MIT" }
+keywords = ["exoplanet", "transit", "TESS", "astronomy", "machine-learning"]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "astropy>=5.3",
+    "lightkurve>=2.4",
+    "wotan>=1.10",
+    "transitleastsquares>=1.32",
+    "scikit-learn>=1.3",
+    "xgboost>=2.0",
+    "torch>=2.1",
+    "joblib>=1.3",
+    "tqdm>=4.66",
+    "emcee>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "black>=23.10",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+ps7-pipeline = "ps7.cli:main"
+ps7-train    = "ps7.train:main"
+ps7-eval     = "ps7.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
